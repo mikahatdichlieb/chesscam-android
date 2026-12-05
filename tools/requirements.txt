@@ -1,0 +1,5 @@
+ai-edge-litert==2.4.1
+flatbuffers==25.12.19
+litert-quantizer==0.12.0
+numpy==2.5.5
+pillow==13.0.0
