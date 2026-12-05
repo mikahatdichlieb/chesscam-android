@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChessCam</string>
+
+    <string name="nav_record">Record</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_video">Video</string>
+    <string name="nav_about">About</string>
+    <string name="back">Back</string>
+
+    <string name="camera_needed">ChessCam needs the camera to see the board. The pictures stay on this phone.</string>
+    <string name="camera_allow">Allow the camera</string>
+    <string name="model_loading">Preparing piece recognition… The first start takes about 10 seconds.</string>
+    <string name="model_failed">Piece recognition could not start: %1$s</string>
+    <string name="status_paused">Point the camera at the whole board, then tap Start.</string>
+    <string name="status_looking">Looking for the board…</string>
+    <string name="status_reading">Reading the board (%1$s)</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="undo">Undo move</string>
+    <string name="find_board">Find board</string>
+    <string name="finish">Finish</string>
+    <string name="no_moves">No moves yet</string>
+    <string name="provisional">The last move may still change.</string>
+    <string name="promoted_to">Promoted to</string>
+
+    <string name="games_empty">No games yet. Recorded games are kept here.</string>
+    <plurals name="moves">
+        <item quantity="one">%1$d move</item>
+        <item quantity="other">%1$d moves</item>
+    </plurals>
+    <string name="share">Share</string>
+    <string name="save_file">Save to file</string>
+    <string name="open_lichess">Open in Lichess</string>
+    <string name="continue_recording">Continue recording</string>
+    <string name="delete">Delete</string>
+    <string name="saved_file">Saved.</string>
+    <string name="lichess_sending">Sending to Lichess…</string>
+    <string name="lichess_failed">Lichess import failed: %1$s</string>
+    <string name="delete_confirm">Delete this game? This can\'t be undone.</string>
+
+    <string name="video_hint">Pick a video of a game filmed from a fixed place. It is read on this phone, at 4 frames for each second of video.</string>
+    <string name="video_choose">Choose a video</string>
+    <string name="video_cancel">Cancel</string>
+    <string name="video_progress">Reading the video: %1$d%%</string>
+    <string name="video_no_moves">No moves were found in this video.</string>
+    <string name="video_failed">The video could not be read: %1$s</string>
+    <string name="video_open">Open the game</string>
+
+    <string name="about_app">ChessCam records games played on a real board through the camera and exports them as PGN. Everything is read on this phone; the only thing sent anywhere is a game you export to Lichess.</string>
+    <string name="about_credits">ChessCam was created by Peter Batchelor (Pbatch) with the ChessCam contributors. This Android app is part of ChessCam, free software under the GNU Affero General Public License 3.0, and its source code is at:</string>
+    <string name="about_model">Pieces are read by the ChessQueries model trained for ChessCam (weights © 2026 Joël Seytre), under the PolyForm Noncommercial License 1.0.0, so this app may only be used for non-commercial purposes. Its licence and notice, with the full credits, follow.</string>
+    <string name="about_stats">For developers: show how long reading each frame takes, over the camera</string>
+    <string name="stats_waiting">Timings show once frames are read</string>
+    <string name="about_notices">Other software in this app, and its licences</string>
+</resources>

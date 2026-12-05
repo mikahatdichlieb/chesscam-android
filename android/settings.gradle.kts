@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ChessCam"
-include(":benchmark")
+include(":core", ":app", ":benchmark")

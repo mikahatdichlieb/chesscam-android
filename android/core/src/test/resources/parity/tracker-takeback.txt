@@ -1,0 +1,264 @@
+# @chesscam/recorder 0.4.2, tools/recorder_fixtures.mjs
+start rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+f 0 rnbqkbn94rp79ppppppp..51/k43.94..94.75......42/p37.33/r16.45......36.28.38/B18.73.....43.30/P13.47/q33..PPPP30P47P52PPR79NBQ31/P21K49/K18k41/b18NR
+=
+f 250 rn72bq71kbnr53/P28pppppppp.81.65/k15......70....55.33.41/B37.....85.38/R35.41Q48/N21.87.....53/R34N54n46/K12..PP81Pk44/.19.37.30PPRN74B.44/q30q37.37/B22NR
+=
+f 500 rn94bqkbnr48/n25p66/.19ppp59/.25pppp..52/k42..91......82.q29B45.49......46/K22.39N50/r35...66/P29.49/R22.r41.27/R16.27..PPPP27.33/k24b25/P37PP68/.26RNBK52/p34K29B46/q39NR
+=
+f 750 r77nbqkbn78rpppppppp......73....70/P20....66/K21......P...........PPP49/B33P51/.19.PP62/B23PRNBQ73KBNR
+=
+f 1000 rn68/r19bqkb89nrppp89ppppp..........74.92..77...80....P..........59/b28.PPP46/.38P.PPPRN71BQ74KBNR60/.27
+= -|1. e4
+f 1250 rnb87qkbnrp59/B33p70pppppp.56/Q28...92............62/K29...72.84P..76.........PPPP65/b24.P60/.15PPRNBQKBNR
+=
+f 1500 rn92bqkbnr90pppppppp....................P......83.....PPPP.P50/.32PPRNBQ77KBNR
+=
+f 1750 rnbqkb70/.20nrpppppppp64/.27...69/k17...51/Q25...........84...77P81...70/P17........PPPP.60/Q19PPPRNB70QKBNR
+=
+f 2000 r70nbqkbn85rppp78ppp61/.30pp....46/p26.............91...P.55/q39........83..P87P66/.15PP.P91PPRNBQKBNR
+=
+f 2250 rn92b83qkbnrpppppppp....................47/p21P..........55/p24.P84PPP.P75PPRNBQ68/p27KBNR
+=
+f 2500 rnbqk58/b26bnrpppppppp...........87....91.....P.......82....93PPPP.PPPRNB69/p19QKBN93R
+=
+f 2750 rnbqk90bnrpp83p88ppppp45/.22...............63/R25.....P..........78.PPPP.PPPRN75BQKBNR
+=
+f 3000 rn77bb30.46b34nrpppB31R30k53pp....25/Q33n39/.11k34......43.52B29/k29.....p31/Q18.25.43/K26.47/n46.........70PPPP.PPPRNBQKBNR
+=
+f 3250 rnb.41.37/N16.30nrpppb26/r18r27.36pp....50.28/K40.30....80..55P49.44.....81.42P33.44/Q16.....72.66/P22....PPPP.PPP49/R43RNBQKBNR
+=
+f 3500 rnbq52/B23k41/b12p33nrppp.28.25Q40pp....31/N27K39/.34.47.83.87....37/b15R29/b39.43.....89N51P38.25/k34.........84.PPPP.52/K25PPPRNBQKBNR
+=
+f 3750 r93nb46/N17R54/P39.43.46/r35n66/R23rp73ppp52/r11.49.51p49/.36p...90.44.28r55/N27.....q46.38.39..92.58/n34..k53P36.53..86....88....PPPP.PPPRNBQKBNR
+=
+f 4000 rnb.30/r26k40/Q36p45nrppp.28/R31.49p29pp..79.Q27.26/R24.28/B24......48P29.43/r24.....n46/b33P38P25.90.........PPPP.85PPPRNBQKB46/.47NR
+=
+f 4250 r55/Q34nbqkbn82rpppp.ppp...58/p20.......62/p15..p...55/p22....93P.......75....PPPP71.PPPRN54/R34BQKBNR
+=
+f 4500 rnbqkbnr55/.36pppp.ppp......78......74p.......P...77.66/N26.......92PPP59/.26P.PP67/.21PRN90BQ79KBNR
+= 4250,-|1. e4 e5
+f 4750 rnbqkbnrpppp73.ppp........90....p..83..69/P19.93..P........88...PP61/.27PP.PPPRNB52/.19QKBN47/.26R
+=
+f 5000 rnbqk57/P36b64/n26nrpppp.ppp.78...........p.......P.........57/b26..PP50/p17PP.PPP61/Q18RNBQ85KBNR
+=
+f 5250 r80nbq47/.32kbnrpp76pp.ppp84....94........p.......P...........PPP58/Q19P.PPP77RNB71QKBNR
+=
+f 5500 r91nbqkbn69/P20rpp81pp.pp77p..75..........p......88.P...........PPPP.74PPPRNBQKB89NR
+=
+f 5750 rnbqk81b86nrppp91p.ppp............p...71....P.92.93..70.......P81PP69/.17P.P63/K29PPR70NBQKBNR
+=
+f 6000 rnb92qkb52/.34nrpppp80.ppp......88......p.....47/N39.78.P...........PPPP.PPPRNBQKBNR
+=
+f 6250 rnbqkbnrpppp.88ppp........83.89...p........51.41/P40N44....70..27.55.46/n17.PPPP.43/R20.54/P40N32.31RNBQ65/.27KB35/N21.54/r20.25/N25
+=
+f 6500 r92nbqkbnr57/R21pppp.ppp.....52/r28.73...89...p.......67/K20.35/k17.32/R26R37/p16.68/n22.....27/p10.43.42.PPPP83.27/k15.43/Q19.51/n14.28RNBQ92KB35/N19.51n55/p16
+=
+f 7000 rn91bqkbnrpppp72.ppp.....74..73...57/P18..59/q21p....83...P..77..48/p21....N..72PP76PP.PPPRNBQ68/.26KB87.R
+=
+f 7250 rnbqkbnrp47/.17pp86p.77p92pp.73..53/k28...64/n15....80..p.94......P....90....65/B24N84..PPP81P93.P92PPRN71BQKB.R
+= 4250,7000,-|1. e4 e5 2. Nf3
+f 7500 rn55/R36bq80kbnrp70ppp.80pp70p..66/n21...50/p36.....82.72.p.......P........N72..PPPP58/N33.PPPR73NBQKB78.75R
+=
+f 7750 rnbqkbnrpp82pp.ppp.....88..54/R24.....p.......P80........91N..PP58/b36PP.PPPRNBQKB78.58/b35R
+=
+f 8000 rnbq57/.27k93bnrpppp.91pp85p..77..........p.......P........48/k21N73..PPP59/.24P.PPPR92NB60/q25QKB.84R
+=
+f 8250 rn52/.42bqkb83nrpppp67/N21.p72pp.......54/k22.....p92.......P........N..PPP79P.PPPRNBQKB.R
+=
+f 8500 rnbqkbnrp82p72pp90.ppp91.61/b22...........p82.......P......84..N..PPPP.P80PPR66/.19NBQKB.R
+=
+f 8750 rn92bq71kb91n53/p35rpppp94.64/n21ppp.....86....72...p...85....P.....71...N..PPP88P.PPPRNB74QKB.R
+=
+f 9000 q40.42R42qkbnrp44/R32K42p36.27.p78p75p..49/Q13k54/n26.51...78...48.34/R40.44/q33p..53/P20.....P.......59/R36.86N.85.PPPP.90PPPR83NBQ55/.31KB.R
+=
+f 9250 r29/q38n46/P17b26/p24qk79bnr.31/p24p36Q47/n23p50/r22.ppp.n49.36.33/N28..89...63/n19B30p50/K24N45/k36p.....86.60/P24.P........N.87.PPPP.PPPR80N75BQK77B71.53/b16R
+=
+f 9500 .33.33.55qkbnr.54.33/r28.40r53/b39.ppp..52/p17.47.34..71...N51/P19.39/q29.39/n21p.......81P89...86.....N.79.47/p24PP76PP.PPPRN78BQKB.R
+=
+f 9750 r.72b72q66/.26kbnrpppp.ppp..n.........p.......P........N..PPPP.PPPRNB55/.22QKB.85R
+=
+f 10000 r.bqk75bnrpppp70.p70pp..n..72.......p85......86.P....80....N..PP89PP.PPPRNBQK83B86.78R
+=
+f 10250 r.bqkbnrpppp.p74p57/.29p.68/q21.n.........p....70/N16...P..77......N..PPPP77.PP76PRN84BQK83B.R
+= 4250,7000,10000,-|1. e4 e5 2. Nf3 Nc6
+f 10500 r.bqkbnrpppp.p46/.46pp..76n.........p..90.....53/k28P........N..PPP45/b27P92.PPPRN89BQKB.R
+=
+f 10750 r.bqkbnrp73ppp.ppp53/k30..n.........p..68/N15..80..90.P..56/N35......74N..P88PPP82.PPPRNBQKB85.R87
+=
+f 11000 r51/.35.bqkbnrpppp.ppp..51/k21n..79.......71p....60/B22...P77........N64/.16..PP66/b23PP.P92PP93R76NBQKB72.R
+=
+f 11250 r.bq73kbnrpppp.ppp..n.........p..93.....P........N.55/p37.PP74PP.PPPRN94BQKB.73R
+=
+f 11500 r.bqkbnrp51/.42pp65/B17p.ppp..n......81...p.57/n30.75.....P74..60/r29..48/q37....N.67/k24.PPPP.58/N25P92PPRNBQ92KB.R
+=
+f 11750 r.bqkb77n89rpp57/.21pp63/.32.ppp..n.47/N29.77.......77p65/.26..76..70...P...80.....N..P63/.24PPP.PPPRN66/.16B59/.28Q91KB.R
+=
+f 12000 r.bqk61/.28bnrpppp.55/B33ppp74.34/.11b32B42.....84.42.35/r17.35.p....47N37.35.P.......81.N..PPPP.37n42/b26N34/.26P51/.40RNB90QQ28/N34B38B37/R34R
+=
+f 12250 r.47/q41bqkbnrpp48/n31pp.ppp46/b17.43/k37n27/b11Q26/r13......45/b32.54/Q16p43/N12.p.80..n45.27.55.P....62/B20....N64/.25..PPPP47/.36N33p54.42/p40PRNBQB40/P37.50/B29p28R
+=
+f 12500 r.bq89kbnr68/.24pp59/.24pp.p56/.15pp..n......B..p.50/R29......P60/N26........N..P86PPP.PPPRN84BQK..R
+=
+f 12750 r82.bqk85bnrppp74p.92p71pp..n......65/r20B..65/K30p88......90.P.91.......N..PPPP.PP82PRNBQK87..R72
+=
+f 13000 r.bq78kb70/R24nr70pp52/b23pp.ppp..n...51/r39...B..p.......P.....86..70/Q21.N.48/N16.PP75PP.82PP76PRNBQK..R
+= 4250,7000,10000,12750,-|1. e4 e5 2. Nf3 Nc6 3. Bb5
+f 13250 r.bqk78bnrpppp82.ppp.94.n....78..B..p.75......P...76...74..N..PPPP.PPPRNBQK..67/n16R79
+=
+f 13500 r86.bqkbnrpp77pp.ppp..n..56/p34....72B..p82..79.....P....77....N..PPPP.PPPRN89BQK..R57/.29
+=
+f 13750 r.bq54/.30kbnrppp62/N33p.ppp..n......B.55/p34.p.74.....49/N16.P..76..47/R31..93..N..85PPPP.82PPPRNBQK..R
+=
+f 14000 r.bqkbnrpppp.ppp.63/R25.n...78...B.92.p.......90P73.......69/q15.N83.89.PPPP.90PPP87R79NBQK..R
+=
+f 14250 r.bqkbnrpp89pp.ppp..n64/b18..91....B..p......70.P.67/p26.58/K17..49/R31..61/P31..N82..PPPP.94PPPRNBQK..R
+=
+f 14750 r.61/q17bqk58/Q29bnrpppp.ppp.77.n....77..51/p19B..p.......P....94..48/q32.59/b27.84N..P51/N22P78PP.PPPRNBQK.69/q21.R
+=
+f 15000 r.bqkb71nrpppp90.67/K23p80p80p..n......B..p.......P83........N93..PPPP.87P87PPR60/q15NB88QK.84.R
+=
+f 15250 r51/b20.86b74qkbnrpppp.ppp.85.n..65/K21.76...B..p.......P90........N76..54/Q38PPPP.PPPRNBQK92..72R
+=
+f 15500 r.bqkbn45/p44r70/.15pppp.ppp85..n......B..p..67/B21.67/K16....P...85.....83N..PP90PP.P80PP75RN57/.32BQK..R
+=
+f 16000 r.b92qkbnrpppp59/.16.ppp73..n.84.....B..p......82.P..63/K27......N..PP69/.18PP.PPPR76NBQK.81.R
+=
+f 16250 r.bqk79bnrp48/.24ppp.ppp..n83......B..61/r32p.....64/P28..P........N..P76PP48/.25P.P59/.20P88PR82NBQK..R
+=
+undo
+f 16500 r.bqkbnrpppp.pp56/N29p..n..63/K30.......p...57/N36..54/R28..P.84.89..45/R29..82..N..PPPP71.PPPR67/.16N50/.45BQKB66/k29.R
+=
+f 16750 r.bqkbnr70pp50/R26pp.ppp..n.........p..94.....P....54/Q25....N65/.29..PPPP.PP73PRNBQKB.R62/p33
+=
+f 17000 r.bqkbnrpp94pp.90ppp..n.......52/B17..p91......88.P........N..PPPP.PPPR82NBQK75B.R
+=
+f 17250 r.b54/.28q61/.31kbnr74pppp.p90p70p..n...75...82...p.89.80.....P..59/q26....92..N..PPP52/.42P.PPPRNBQKB.R
+=
+f 17500 r.bq76kbnrpp81pp.ppp..n73.......71.70/N23.p..72.86....P.......83.N..PP85P71P.79PPPRN85B74QKB.R
+=
+f 17750 r.bqkbn74r89pppp46/R40.59/R16p88pp..85n..80...94...86.p.68/K22..74...58/q37.84P.....52/K24...N..PPPP73.50/q27PPPRNBQKB.R
+=
+f 18000 r.bqkb45/.26nrpppp.ppp..n.50/K40...84.....p.......P........N.60/q23.PP89PP93.PPPRNBQKB.R74
+=
+f 18250 r77.94b89q80kbnrpppp.ppp..76n.........p.73......P85.68/p27.......N51/.44.59/b34.92P66/.27PPP.PPPRNBQKB.R
+=
+f 18500 r.bqkbnr87p84ppp.pp56/.34p84..n....51/q43....70.p.....52/B30.83.86P...71.....N..88PP77PP.PPPRNBQKB.93R
+=
+f 18750 r.72b94q87kbnrpppp.p48/.32pp77..n....90..N36.31.32p.....51.53/b22.46P.....44/B38.43.37.N..PPPP.53.47/R21.49P73RNBQ80q43/.27P33.49R
+=
+f 19000 r.78bqk94bnr71pppp.ppp..48/B27n......N32.55/r21B33/P13p.85..93.Q34/K26.47/P10.48/q13P..86..K42.30/b27.53.N..PPPP.36k36.40PRNBQK32n35/.11.42R
+=
+f 19250 r.bqkbn84r75pppp.ppp..n.......59/b20..p61/.31.....77B.P86........75N.70/q18.PPPP.PPPR72NBQK..71R
+=
+f 19500 r.72bqkbnrpp46/.24p51/.35p.ppp..n72.63/b20.64/B28.......83p.....B.P.89.....58/n17.76.N..PPPP56/.34.PPPRNB87QK..94R
+= -,-,-,-,-|1. e4 e5 2. Nf3 Nc6 3. Bc4
+f 19750 r.bqkbnrpppp.p46/.33pp..n86..86..73...84..p.....B.P.......69/b18.87N.85.PPPP.PPPRNBQK..R
+=
+f 20000 r.b81q54/.36kbn91rpppp.pp53/.15p..n..75.......p...73.79.B.P..89......N68/B26..PPPP82.91P94PPRN77BQK.46/K17.R
+=
+f 20250 r.b45/.50qkb74nrpppp81.75ppp..n.93....83..81..p.45/P25....B.P........N..PPPP.PPPRNBQK..R76
+=
+f 20500 r.bqkbnrpppp.ppp..n.71.71....50/Q35..72.p.....B.P..76......47/n17N70..94PPPP93.74PPP83RNBQK.84.R
+=
+f 21000 r.bqkbnrp72ppp.ppp..94n........84.p.80....B88.P...52/q25.....N93..PPPP65/k22.PPP50/.32R86NBQK..R
+=
+f 21250 r.bqkbnrpppp.ppp..n..71...66/B25....p.....B.P.80......60/Q24.N..PPPP86.PPPRNBQK..R
+=
+f 21500 r.bqkbnrpppp.ppp.93.n...81.....80.p....61/n26.B.P........N..PPPP.PPPRNBQK..R
+=
+f 22000 r.bqkb46/n38.41/.30.51/b28pp52/.40p90p82.49/.12p55N51/.24B35.71.n.B42/k38.43/q17R51......45/Q19.32/q30.38/R40...57/n17B.P.75.......N..70/n24PPPP.PPPRNBQK..R
+=
+f 22500 r.b73qkb28.45/q14r52/K40p83p85p55/.21p.55K40/n33Q36.40..n..28b50/q23.32.50/b37....p27/Q25k44/b37.49/b15...B.P.75.......82N67/P25..PPPP.PPPRNB76QK..R63/p16
+=
+f 22750 r.bq87k46/n44b26/n12.55/R17r54p79p77p79p.54/n26p39p41p40..n..47/K33n32/P40.32/p21....69/R24..25Q29n25...B.P.71.......N88..PPPP.PPPRNBQK91..R
+=
+f 23000 r.bqk.30N40r52pp46/P39p82pp49/p32.51/N25P55/n32p26/.33..n66/.18.77.34/K24b40/.32.51/R27.70.85....35/k31.28.45/K10...B94.P...55/n28.....N..PPP52/.37P.PPPR60/K20NBQK..R
+=
+f 23250 r.bqkb.rpp45/N31pp.ppp..53/B42n..n.78...86..p92..79.80..B.P........N..PPPP.79P74P63/k23PR87NBQK..R
+=
+f 23500 r.bq91kb.rpppp.p77pp..94n..n......p.70..89..B70.P....77.78.58/B32..74N..PPPP77.PP65/.23PR72NBQK..89R
+= -,-,-,-,23250,-|1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6
+f 23750 r.bqkb.rpppp.ppp..n..n......p47/.30.76..84..B.P..71......N..PPPP.PPPRNBQK..R
+=
+f 24000 r.bq60/Q24kb.58/K18rpp60/N26pp.ppp.62/b31.n..81n85...86...p.....B87.87P........N..PP46/.40PP.PPPRNBQK..R
+=
+f 24500 r.b83qkb.rpppp.ppp..n..n72.59/k19...85..p.61/b33....B.70P...79.....57/R35N..PPPP86.PPPRNB91QK..R
+=
+f 24750 r.b48/q38qkb.rpppp.ppp..n..n...52/k34..94.p...53/b21..B60/r33.P.82......58/Q21.N..PPPP.PPPRN91BQ80K..R
+=
+f 25000 r.bqkb.rpppp.ppp..85n93..78n.....77.p.....B.87P91........N..P62/N32PPP76.PP72PRNBQK84..R
+=
+f 25250 r.bqkb.r63/B16pppp.ppp71..71n..85n......p..78...B94.P56/b38.......82.63/p29N..PPPP.PPPRNBQ56/q25K76..R
+=
+f 25500 r.bq53/.23kb.r71pppp56/.30.ppp80..n..n...89...p83..46/P35...B.P........N.79.PPPP.PPPRN79BQK..R
+=
+f 25750 r.bqkb.rpppp.ppp..n48/.45.72.n..70....p.....B.P86........N..PPPP.PPPRNBQK..57/N19R
+=
+f 26000 r.bqk48/B45b.rpppp47/q37.ppp..n..n...83...p....60/n25.B.P.89.......N..75PPPP.P92PPRNBQ90K..R
+=
+f 26250 r.bqkb.rppp80p.ppp..n52/.26..n......p.92....66/Q18B.P.....94...N..PPPP.73PP94PRNBQK.71.62/K15R90
+=
+undo
+f 26500 r.b76qkbnrpppp.ppp82.72.n........74.p.....B70/.24.P...78.....N..PPPP78.PPPRNB57/.29QK..R
+=
+f 26750 r.bq91kbnrpppp49/.30.p56/.28pp..n.........p50/.15...50/Q20..B.71P........N..77PPPP.PPPRNBQ57/q34K..R
+=
+f 27000 r.bqkbnrppp90p58/.36.pp87p..73n....63/n22.....55/R31p.....B.74P.......84.N.86.PP90PP.PPPRNBQK..R
+=
+f 27250 r48/R16.88bqkbnrppp66/Q29p.p79pp..n.........p.....B.P.......90.N.80.PPPP.PPP60/.31RNBQK..65/R30R
+=
+f 27500 r.b91qkb86nrpppp.ppp.45/p20.86n.........p..71...B.P..77......66/k29N..PPPP.PP60/.33PRNBQK..74R57/.29
+=
+f 27750 r.b72qkbnrpppp.ppp91..65/k28n...77......p.....B.P........N..PPPP.PPPRNBQK..R
+=
+f 28000 r.b85qkbnrpppp.ppp86..n.........p.79..90..B.P......72.81.N..P75PPP.P89PPR46/r38NBQK..R
+=
+f 28250 r67/.27.bqkbn81rp66/k22pp85p.ppp..n.........72p.....B.P......87..N..PPPP52/.35.PP70/N20PRNB76QK..74R
+=
+f 28500 r75.bqkbnrp64/.31pp54/.18p.ppp..n.........p..94...94B.P........N..PPPP.PPPRN94BQK..R
+=
+f 28750 r.bqkbnrpp89pp93.ppp..n..54/P23.......79p..47/k37.85..B.P......54/B35..N..PPPP.PPPRNBQK..R83
+=
+f 29000 r.bqk50/.24B49/.13.31/Q21rppppN54p40/.27p36/n24p54/k40.51/B43.47/q20p30.47......30k28.44p..58/n27.63/q30..32/N39N27/Q12.29/B14P......46/N30..78N..PPPP63/.28.PPPRNB87QK..R
+=
+f 29250 r.bqk39/b36n34n31/K11rp88ppp.28/P25N43/Q31N39p.Q28.38/.18.52/Q16......35.31b33p...53/K22..41.30/P39K40/q23P..83......N..48/R47PPPP.PPPR75NB60/.15QK..R
+=
+f 29500 r.bq83k82.56/n28nrpppp.ppp..n....83..89.b74.p.64/n22....B.P........N..PPPP.PPPRNBQK..R
+=
+f 29750 r.bqk.nrp71ppp.ppp91..71n......72.b.p.....69/K16B.P91.56/k15.......N..PPPP.PPPRN76BQK74..R
+= -,-,-,-,-,-|1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5
+f 30000 r.bq85k.nrpp56/.17pp.71pp66/.29p..n.......b.p..52/r28...B.P........N..PP87PP.PPPRNBQK..R70/.20
+=
+f 30250 r.bqk.nrp70ppp.ppp..n.......b.79p.....B66/.25.88P...93.82..59/r28..N..PPPP.PPPRNBQ59/n19K.83.R
+=
+f 30500 r.bqk.nrp74ppp.p73pp..n.......b.84p.....B89.P.....81...N92..PPPP.PP87PRNB46/.16Q60/.26K..R
+=
+f 30750 r68/.24.b79qk.nrpppp.ppp..n....76.85..b.89p.....B.P93....73..82.81.N..PPPP.PPPRNBQK..R
+=
+f 31000 r57/.34.bqk.nr82p80ppp71.ppp..n76.......b.p83.94....33R25.53P.....25/B37.36r26.N..PP54P28/K36P30/n29.PP70PR.27/K38N52k30/P13K.79.R
+=
+f 31250 r.62/p23bqk77.nrpppp.ppp.83.n....77...b.p74....B32K33/k24P38/Q32P86....b36.38/K34.49.N76.79.PP51/k24q50P35.94PPPRQ29/B10K30/N13Q51/P13K.86.R
+=
+f 31500 r.bqk.nrpppp.ppp..n..47/B32.....b77.p....K27.35/P19.50P.55/K28....49Q36.42/q30.N..Pn26/B14.46.25/R38.PPPRN41B44/q29Q51/B12K.56/b37.R
+=
+f 31750 r74.bqk94.nrpp81p81p.ppp..n..88.....b.p80.....B.P83..85...P..N..PP.P83.PPPRNBQK..R50/.22
+=
+f 32000 r.bqk.nrpppp.p80pp..n.47/r23...76.45/p34..b76.p.....B.59/R18P.....P..N..64/N15PP.P78.PPPRNBQ80K..R
+=
+f 32250 r.bqk.nr94pp93pp.ppp..n.....62/N20..b.56/q35p.68/r22....B81.53/B24P...85.50/q20.P..N75..PP.P90.77P51/.28PPRN53/p21BQK..65/k28R77
+= -,-,-,-,-,32000,-|1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3
+f 32500 r.bqk.54/k17nrpppp.72ppp..n....70.86..84b.p.....B.P.....P.86.N.60/k20.45/Q43PP55/.34.P.PPP92RNBQK..R84
+=
+f 32750 r.bq60/.25k.n88rppp76p.ppp..n......57/n34.b.91p.72....B.73P..88.51/K30.84.P.63/n16.N..PP.P66/.18.PPP89RNBQK73..R
+=
+f 33250 r.81bqk.82nrpppp.ppp..n...80...87.b.p....59/r23.B.P....88.P.52/Q21.N..PP.P.PPPRNBQK53/.35..R
+=
+f 33500 r.bqk69/Q18.nrp58/.24p93pp.67/K23p94pp..n.....70..b.p.....B.P.....P..N..PP.P.PPP74RNBQK..R
+=
+f 34000 r.b59/B28qk.nrpppp.ppp..n.....75..b.p.....B.P.....61/N15P84..81N80..PP80.P.PPPRNBQK..R
+=
+f 34250 r.bqk.nrp77ppp.p92pp..n.......b.p.76....B.P...76..P74..N..PP72.P.PPPRNBQK..R
+=
+f 34500 r.bq75k.nrpp72pp92.ppp..n...60/q31.85...b.p.....B.P...77.91.P.80.N71..P80P.P59/.36.82PPPRNBQK..R
+=

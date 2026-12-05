@@ -1,8 +1,9 @@
 # Model tools
 
 Checks ChessCam's piece model for the Android app: whether it can be made smaller or faster, and how it runs on a
-phone. Nothing these tools download or make is committed: the model is under PolyForm Noncommercial 1.0.0 and the
-test images under CC BY-NC 4.0, so both stay in `tools/.cache` (ignored by git).
+phone; and writes the fixtures that check the app's port of the move tracking (see the end). Nothing the model tools
+download or make is committed: the model is under PolyForm Noncommercial 1.0.0 and the test images under CC BY-NC 4.0,
+so both stay in `tools/.cache` (ignored by git).
 
 ## Setup
 
@@ -100,3 +101,23 @@ training code, which isn't public.
 - NNAPI: deprecated from Android 15, and not offered by LiteRT 2's `CompiledModel`.
 - NPU: LiteRT can use Tensor, Qualcomm and MediaTek NPUs with a model compiled ahead of time for each chip. The GPU
   takes 5.7 ms of the 24 ms; the rest is copying in and out, which an NPU wouldn't remove.
+
+## Parity fixtures for the Android port
+
+`recorder_fixtures.mjs` runs the published `@chesscam/recorder` (the version `npm ci` installs) on generated model
+outputs and writes what it gives into `android/core/src/test/resources/parity`: six games played in front of the move
+tracker (both castlings, en passant, promotion and under-promotion, hands over the board, a knocked-over piece,
+takebacks) and a board followed through the auto crop. `ParityTest.kt` replays them through the Kotlin port, which must
+give the same games, with the same move times, on the same frames. The inputs are generated, so the fixtures carry no
+dataset licence.
+
+```
+npm ci
+node tools/recorder_fixtures.mjs
+cd android && ./gradlew :core:test
+```
+
+After a recorder update, write the fixtures again and port the recorder's changes until the tests pass. Two things are
+left out on purpose, as JS and the JVM round some maths functions differently in the last bit: how many histories the
+beam keeps (one whose share is within rounding of zero may be kept or not), and fits of frames with no board in them,
+which are ill-conditioned (what the crop does with them is still compared).
