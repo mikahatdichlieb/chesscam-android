@@ -39,6 +39,9 @@ the same job, and has been tuned on replays of 42+ recorded games (39/43 YunkerC
   histories lets a misread move (e.g. a knocked-over piece) be corrected a few seconds later.
 - Castling, en passant and promotion are modelled square by square (`MovePairs`); promotions are grouped, with the
   queen on a tie.
+- Android additions: a castle the rules forbid is weighed like a move but never shown (`illegalCastles`), so it isn't
+  recorded as its rook's legal move, and `makeBoard` stops at the first illegal move instead of playing on. The
+  [README](README.md#move-detection) lists what is rejected and the limits.
 
 A motion gate (skip inference while the picture changes a lot) is kept as an optional CPU saver only. It changes
 which frames the tracker sees, so it ships only if replays show no loss of accuracy (section 7).

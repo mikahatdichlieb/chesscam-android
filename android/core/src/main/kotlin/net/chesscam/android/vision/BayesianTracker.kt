@@ -1,11 +1,13 @@
 // Ported from @chesscam/recorder 0.4.2, src/vision/bayesianTracker.ts (MIT, © 2026 ChessCam; see
-// THIRD_PARTY_NOTICES.txt).
+// THIRD_PARTY_NOTICES.txt). Android addition: illegal castles are weighed as ways the game may have gone on, but never
+// shown (see illegalCastles).
 package net.chesscam.android.vision
 
 import net.chesscam.android.chess.EMPTY
 import net.chesscam.android.chess.MovesPair
 import net.chesscam.android.chess.NUM_LABELS
 import net.chesscam.android.chess.Position
+import net.chesscam.android.chess.illegalCastles
 import net.chesscam.android.chess.pieceToLabel
 import kotlin.math.exp
 import kotlin.math.ln
@@ -81,8 +83,10 @@ class BayesianTracker(private val options: BayesianOptions = BayesianOptions()) 
     // The label on each square in the position the hypotheses start from
     private var root = IntArray(64)
 
-    // Each first move, and how many single moves and replies there are, worked out once per position
+    // Each first move, and how many single moves and replies there are, worked out once per position. The legal moves
+    // come first, then any illegal castles, which have no SAN and are never shown.
     private var firsts: List<String> = emptyList()
+    private var moveCount = 0
 
     // Each first move's group: the same move, but for the piece a pawn promotes to. A pair can't tell a group's moves
     // apart when the reply takes the new piece, and the model often can't either, so the threshold is on a group's
@@ -126,6 +130,7 @@ class BayesianTracker(private val options: BayesianOptions = BayesianOptions()) 
         copy.hypotheses = hypotheses
         copy.root = root
         copy.firsts = firsts
+        copy.moveCount = moveCount
         copy.groups = groups
         copy.groupCount = groupCount
         copy.replies = replies
@@ -189,7 +194,7 @@ class BayesianTracker(private val options: BayesianOptions = BayesianOptions()) 
             val h = hypotheses[i]
             if (h.second == null) {
                 val onward = if (replies[i] > 0) moveChance else 0.0
-                next[i] = belief[i] * (1 - onward) + none * moveChance / firsts.size
+                next[i] = belief[i] * (1 - onward) + none * moveChance / moveCount
             } else {
                 next[i] = belief[i] + belief[h.parent] * moveChance / replies[h.parent]
             }
@@ -267,8 +272,9 @@ class BayesianTracker(private val options: BayesianOptions = BayesianOptions()) 
             return TrackerMove(move, false)
         }
         val shownGroup = largest(groupShares)
-        if (groupShares[shownGroup] > threshold) {
-            val first = pick(shownGroup, shares)
+        val first = pick(shownGroup, shares)
+        // An illegal castle passing the threshold shows nothing, and takes back a move shown before it
+        if (groupShares[shownGroup] > threshold && first < moveCount) {
             val move = firsts[first]
             if (ends[first]) {
                 // Nothing can reply to it, and the pieces moved as the board is cleared afterwards would replace it
@@ -332,17 +338,27 @@ class BayesianTracker(private val options: BayesianOptions = BayesianOptions()) 
                     IntArray(moves.from.size) { EMPTY } + moves.targets))
             }
         }
+        moveCount = firsts.size
+        // Only while the game goes on, as the share moving on is split over the legal moves
+        if (moveCount > 0) {
+            for (castle in illegalCastles(game.position)) {
+                hypotheses.add(Hypothesis(firsts.size, null, -1, castle.from + castle.to,
+                    IntArray(castle.from.size) { EMPTY } + castle.targets))
+                firsts.add("")
+                ucis.add(castle.uci)
+            }
+        }
         this.hypotheses = hypotheses
         this.firsts = firsts
         // Promotions to each piece are generated queen first, so the queen comes first in its group. A group is the
-        // UCI without the piece promoted to.
+        // UCI without the piece promoted to; an illegal castle's can't be a legal move's.
         val groupOf = HashMap<String, Int>()
         groups = IntArray(ucis.size) { groupOf.getOrPut(ucis[it].substring(0, 4)) { groupOf.size } }
         groupCount = groupOf.size
         replies = IntArray(hypotheses.size)
         for (h in hypotheses) if (h.second != null) replies[h.parent] += 1
-        // Every first move has a hypothesis of its own, from the loop above
-        ends = BooleanArray(ucis.size) { replies[singles.getValue(ucis[it])] == 0 }
+        // Every legal first move has a hypothesis of its own, from the loop above
+        ends = BooleanArray(ucis.size) { it < moveCount && replies[singles.getValue(ucis[it])] == 0 }
         belief = DoubleArray(hypotheses.size)
         next = DoubleArray(hypotheses.size)
         evidence = DoubleArray(hypotheses.size)

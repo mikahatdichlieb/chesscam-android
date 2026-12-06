@@ -37,6 +37,27 @@ class RulesTest {
     }
 
     @Test
+    fun makeBoardStopsAtTheFirstIllegalMove() {
+        // Ke2 can't be Black's move; playing on would give White's e5 to Black as e7-e5
+        assertEquals("1. e4", makeBoard("1. e4 Ke2 2. e5", START_FEN).moves)
+        // Nor does anything after a move that can't be read
+        assertEquals("1. e4 e5 2. Nf3", makeBoard("1. e4 e5 2. Nf3 Nf3 3. Nc3", START_FEN).moves)
+    }
+
+    @Test
+    fun illegalCastlesAreTheOnesTheRulesForbid() {
+        val ucis = { fen: String -> illegalCastles(Position.fromFen(fen)).map { it.uci } }
+        // Pieces still between king and rook: no castle to make, legal or not
+        assertEquals(emptyList<String>(), ucis(START_FEN))
+        // Both legal
+        assertEquals(emptyList<String>(), ucis("r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1"))
+        // No rights for White; Black's castles are not White's to make
+        assertEquals(listOf("e1g1", "e1c1"), ucis("r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w kq - 0 1"))
+        // Through check on f8 for Black, and a knight on b8 in the way on the queen's side
+        assertEquals(listOf("e8g8", "e8c8"), ucis("rn2k2r/8/8/8/8/8/8/4KR2 b kq - 0 1"))
+    }
+
+    @Test
     fun pgnHasTagsAndMoveTimes() {
         val pgn = makePgn("1. f3 e5 2. g4 Qh4#", START_FEN, listOf(1000.0, 2500.0, 64000.0, 3_666_000.0),
             mapOf("White" to "Me \"A\""))

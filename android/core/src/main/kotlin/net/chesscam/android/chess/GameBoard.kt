@@ -1,4 +1,5 @@
 // Ported from @chesscam/recorder 0.4.2, src/chess/board.ts (MIT, © 2026 ChessCam; see THIRD_PARTY_NOTICES.txt).
+// Android change: makeBoard stops at the first move that isn't legal.
 package net.chesscam.android.chess
 
 data class HistoryEntry(val move: Move, val san: String)
@@ -53,9 +54,10 @@ class GameBoard(val start: String) {
     }
 }
 
-// The board for a game's start position and moves (numbered SAN, as a Game keeps them)
+// The board for a game's start position and moves (numbered SAN, as a Game keeps them), up to the first move that isn't
+// legal: the recorder skips it and plays on, which can give a move to the wrong side
 fun makeBoard(moves: String, start: String): GameBoard {
     val board = GameBoard(start)
-    for (san in parseMoveText(moves)) board.playSan(san)
+    for (san in parseMoveText(moves)) board.playSan(san) ?: break
     return board
 }

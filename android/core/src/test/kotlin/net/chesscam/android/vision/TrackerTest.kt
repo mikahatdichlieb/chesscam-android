@@ -1,19 +1,21 @@
 package net.chesscam.android.vision
 
+import net.chesscam.android.chess.Board
+import net.chesscam.android.chess.EMPTY
 import net.chesscam.android.chess.NUM_LABELS
-import net.chesscam.android.chess.Position
 import net.chesscam.android.chess.START_FEN
 import net.chesscam.android.chess.makeBoard
+import net.chesscam.android.chess.parseBoardFen
 import net.chesscam.android.chess.pieceToLabel
-import net.chesscam.android.chess.EMPTY
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrackerTest {
     // A frame that reads the position with 90% on each square's piece
-    private fun frameOf(moves: String): FloatArray {
-        val board = makeBoard(moves, START_FEN).position.board
+    private fun frameOf(moves: String): FloatArray = frameOf(makeBoard(moves, START_FEN).position.board)
+
+    private fun frameOf(board: Board): FloatArray {
         val update = FloatArray(64 * NUM_LABELS) { 0.1f / (NUM_LABELS - 1) }
         for (square in 0 until 64) {
             val label = board[square]?.let { pieceToLabel(it.role, it.color) } ?: EMPTY
@@ -71,6 +73,87 @@ class TrackerTest {
         assertEquals(truth, game.moves)
     }
 
+    // Every game shown while each board (FEN board part) is held for its seconds, at 4 frames a second, from the game
+    // `moves` from `start`. A provisional move is marked with a "?".
+    private fun shown(start: String, moves: String, vararg boards: Pair<String, Int>): List<String> {
+        val tracker = BeamTracker()
+        var game = TrackedGame(start, moves)
+        val shown = ArrayList<String>()
+        var time = 0.0
+        for ((board, seconds) in boards) {
+            repeat(seconds * 4) {
+                tracker.update(frameOf(parseBoardFen(board)!!), time, game)?.let {
+                    game = TrackedGame(start, it.board.moves)
+                    shown.add(it.board.moves + if (it.provisional) "?" else "")
+                }
+                time += 250
+            }
+        }
+        return shown
+    }
+
+    // Boards that no legal move or move and reply leads to show nothing, however long they are held: the tracker only
+    // ever weighs legal moves, so a piece's path, whose turn it is, pins, checks and en passant are the rules'
+    @Test
+    fun showsNothingForMovesTheRulesForbid() {
+        val start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"
+        val cases = mapOf(
+            "Black moving first" to "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR",
+            "a bishop through its own pawn" to "rnbqkbnr/pppppppp/8/8/5B2/8/PPPPPPPP/RN1QKBNR",
+            "a knight to a square it can't reach" to "rnbqkbnr/pppppppp/8/8/8/6N1/PPPPPPPP/RNBQKB1R",
+            "a pawn three squares on" to "rnbqkbnr/pppppppp/8/4P3/8/8/PPPP1PPP/RNBQKBNR",
+            "a pawn gone from the board" to "rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR",
+            "a piece taking its own" to "rnbqkbnr/pppppppp/8/8/8/8/PPPNPPPP/R1BQKBNR",
+            "two moves by White at once" to "rnbqkbnr/pppppppp/8/8/3PP3/8/PPP2PPP/RNBQKBNR",
+        )
+        for ((name, board) in cases) assertEquals(name, emptyList<String>(), shown(START_FEN, "", start to 2, board to 10))
+        assertEquals("a pawn moving back", emptyList<String>(), shown(START_FEN, "1. e4 e5",
+            "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR" to 2, "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR" to 10))
+        assertEquals("a pinned bishop moving", emptyList<String>(), shown("4k3/4r3/8/8/8/8/4B3/4K3 w - - 0 1", "",
+            "4k3/4r3/8/8/8/8/4B3/4K3" to 2, "4k3/4r3/8/8/8/5B2/8/4K3" to 10))
+        assertEquals("a king moving into check", emptyList<String>(), shown("4k3/3r4/8/8/8/8/8/4K3 w - - 0 1", "",
+            "4k3/3r4/8/8/8/8/8/4K3" to 2, "4k3/3r4/8/8/8/8/8/3K4" to 10))
+        assertEquals("a king two squares on, without the rook", emptyList<String>(), shown(CASTLES, "",
+            "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R" to 2, "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R5KR" to 10))
+        // e5xd6 en passant is only legal straight after d7-d5, not two moves later
+        assertEquals("en passant too late", emptyList<String>(), shown(START_FEN, "1. e4 a6 2. e5 d5 3. Nf3 a5",
+            "rnbqkbnr/1pp1pppp/8/p2pP3/8/5N2/PPPP1PPP/RNBQKB1R" to 2,
+            "rnbqkbnr/1pp1pppp/3P4/p7/8/5N2/PPPP1PPP/RNBQKB1R" to 10))
+    }
+
+    // A castle the rules forbid is not recorded as its rook's move (Rf1, a legal move on its own), even once the other
+    // side replies; a legal one is recorded as castling
+    @Test
+    fun recordsOnlyLegalCastling() {
+        val before = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R"
+        val castled = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R4RK1"
+        val replied = "r3k2r/pppp1ppp/8/4p3/8/8/PPPPPPPP/R4RK1"
+        // The king has moved before, so White may no longer castle
+        val noRights = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w kq - 0 1"
+        assertEquals(emptyList<String>(), shown(noRights, "", before to 2, castled to 10))
+        assertEquals(emptyList<String>(), shown(noRights, "", before to 2, castled to 3, replied to 10))
+        // The rook's move on its own is still recorded
+        assertEquals(listOf("1. Rf1?"), shown(noRights, "", before to 2, "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3KR2" to 10))
+        // A rook on f2 attacks f1, which the king would pass through
+        assertEquals(emptyList<String>(), shown("4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1", "",
+            "4k3/8/8/8/8/8/5r2/R3K2R" to 2, "4k3/8/8/8/8/8/5r2/R4RK1" to 3, "3k4/8/8/8/8/8/5r2/R4RK1" to 10))
+        // A rook on e8 gives check, so White may not castle out of it
+        assertEquals(emptyList<String>(), shown("4r1k1/8/8/8/8/8/8/R3K2R w KQ - 0 1", "",
+            "4r1k1/8/8/8/8/8/8/R3K2R" to 2, "4r1k1/8/8/8/8/8/8/2KR3R" to 10))
+        // The same castles where they are legal, the queen's side too, and a rook moved first is taken back for castling
+        assertEquals(listOf("1. O-O?", "1. O-O e5?"), shown(CASTLES, "", before to 2, castled to 3, replied to 10))
+        assertEquals(listOf("1. O-O-O?"), shown(CASTLES, "", before to 2, "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/2KR3R" to 10))
+        assertEquals(listOf("1. Rf1?", "", "1. O-O?"),
+            shown(CASTLES, "", before to 2, "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3KR2" to 3, castled to 10))
+    }
+
+    @Test
+    fun recordsThePieceAPawnPromotesTo() {
+        val start = "8/4P3/8/8/8/8/k7/4K3 w - - 0 1"
+        assertEquals(listOf("1. e8=N?"), shown(start, "", "8/4P3/8/8/8/8/k7/4K3" to 2, "4N3/8/8/8/8/8/k7/4K3" to 10))
+        assertEquals(listOf("1. e8=Q?"), shown(start, "", "8/4P3/8/8/8/8/k7/4K3" to 2, "4Q3/8/8/8/8/8/k7/4K3" to 10))
+    }
+
     @Test
     fun recorderCropsToTheBoardBeforeReading() {
         val recorder = Recorder()
@@ -107,3 +190,6 @@ class TrackerTest {
         assertEquals(listOf(500.0), recorder.game.times)
     }
 }
+
+// Kings and rooks on their squares with nothing between, and all castling rights
+private const val CASTLES = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1"

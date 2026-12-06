@@ -1,5 +1,5 @@
 // Ported from @chesscam/recorder 0.4.2, src/chess/moves.ts and src/types.ts (MIT, © 2026 ChessCam; see
-// THIRD_PARTY_NOTICES.txt).
+// THIRD_PARTY_NOTICES.txt). Android addition: illegalCastles.
 package net.chesscam.android.chess
 
 // The squares a move (or a move and its reply) changes, and the label each ends with
@@ -77,6 +77,21 @@ fun getMovesPairs(board: Position): List<MovesPair> {
         if (done) pairs.add(MovesPair(move1Data, null, null))
     }
     return pairs
+}
+
+// Android addition: castling as a player may do it when the rules forbid it (no castling right, in check, through
+// check, or a piece on the b-file square), with the king and rook on their own squares and the two they land on empty.
+// Not a move: the tracker weighs each like one but never shows it, so frames of such a castle are explained by it
+// rather than by its rook's or king's move alone, which are legal and would otherwise be recorded.
+fun illegalCastles(pos: Position): List<MovesData> {
+    val home = if (pos.turn == Color.WHITE) 4 else 60
+    if (pos.board[home] != Piece(Role.KING, pos.turn)) return emptyList()
+    val legal = pos.legalMoves()
+    return listOf(home + 2, home - 2).filter { to ->
+        val (rookFrom, rookTo) = castlingRook(to)!!
+        pos.board[rookFrom] == Piece(Role.ROOK, pos.turn) && pos.board[to] == null && pos.board[rookTo] == null &&
+            legal.none { it.from == home && it.to == to }
+    }.map { getData(pos, Move(home, it)) }
 }
 
 // The last one or two moves, numbered from the board's start position, e.g. "3...Nc6 4.Bb5"

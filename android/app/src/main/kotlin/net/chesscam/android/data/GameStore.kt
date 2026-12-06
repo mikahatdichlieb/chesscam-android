@@ -5,6 +5,7 @@ import net.chesscam.android.chess.START_FEN
 import net.chesscam.android.chess.gameOf
 import net.chesscam.android.chess.makeBoard
 import net.chesscam.android.chess.makePgn
+import net.chesscam.android.chess.parseMoveText
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -53,6 +54,9 @@ class GameStore(private val dir: File) {
             .associate { it.groupValues[1] to it.groupValues[2].replace("\\\"", "\"").replace("\\\\", "\\") }
         val moveText = lines.filterNot { TAG.matches(it.trim()) }.joinToString("\n")
         val board = makeBoard(moveText, tags["FEN"] ?: START_FEN)
+        // A game cut short at an illegal move would lose the rest when it is saved again, so the file is left alone
+        val sans = parseMoveText(moveText)
+        require(board.history.size == sans.size) { "Illegal move ${sans[board.history.size]} in game $id" }
         var total = 0.0
         val times = EMT.findAll(moveText).map { match ->
             val (h, m, s) = match.destructured
