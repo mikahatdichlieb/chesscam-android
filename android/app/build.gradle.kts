@@ -12,13 +12,23 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // A placeholder until the maintainer picks one
         applicationId = "io.github.mikahatdichlieb.chesscam"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    // The release key, named in ~/.gradle/gradle.properties (see the README), never in the repository
+    providers.gradleProperty("chesscamAndroid.storeFile").orNull?.let { path ->
+        signingConfigs.create("release") {
+            storeFile = file(path)
+            storePassword = providers.gradleProperty("chesscamAndroid.storePassword").get()
+            keyAlias = providers.gradleProperty("chesscamAndroid.keyAlias").get()
+            // A PKCS12 key store has one password for the store and its key
+            keyPassword = storePassword
+        }
     }
 
     buildTypes {
@@ -30,8 +40,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signed with the debug key until the maintainer sets up release signing, so it can be installed for testing
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release key, as when building from source elsewhere, the debug key signs it, for testing only
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

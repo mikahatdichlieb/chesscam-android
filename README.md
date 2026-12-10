@@ -74,6 +74,17 @@ cd android
 ./gradlew :app:installDebug     # onto a connected phone
 ```
 
+Release builds are signed with the key named in `~/.gradle/gradle.properties`, outside the repository:
+
+```properties
+chesscamAndroid.storeFile=/path/to/chesscam-android-release.p12
+chesscamAndroid.storePassword=…
+chesscamAndroid.keyAlias=chesscam-android
+```
+
+Without it, a release build is signed with the debug key, for testing only: it can't update the app signed with the
+release key.
+
 `android/benchmark/` is a developer tool that times the model on a phone; see [`tools/README.md`](tools/README.md).
 
 ## Layout

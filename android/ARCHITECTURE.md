@@ -4,7 +4,7 @@ A native Android app that records a game played on a real board through the came
 It reuses ChessCam's model and its move tracking, ported from TypeScript to Kotlin, so it reads games the way the
 web app does. The model runs about as fast as in the browser; a native app gains direct control of the camera.
 
-Status: Phase 4 done: the port is checked frame by frame against the published JS recorder (section 7), the app has a
+The port is checked frame by frame against the published JS recorder (section 7), the app has a
 debug overlay, and section 3 has the time each step takes on a phone. Section 6 says what the app does and doesn't do.
 
 ## 1. What is reused from the web app
@@ -25,11 +25,12 @@ app's), at most 4 times a second:
 
 Not ported: play mode (`playTracker.ts`), broadcasts, Stockfish, Lichess OAuth, i18n beyond English (strings are in
 resources, so translations can follow), the centroid-based direction (`toDirection`, only used by v1 models that
-can't locate the board), and reading a mid-game position (`readPosition`; a later option).
+can't locate the board), and reading a mid-game position (`readPosition`): a game starts
+from the start position or a saved game.
 
-### Why port the tracker instead of the brief's frame-diff scheme
+### Why port the tracker instead of a frame-diff scheme
 
-The brief proposed motion detection plus "accept a move seen in N still frames". The recorder's tracker already does
+A simpler scheme would detect motion and accept a move seen in N still frames. The recorder's tracker already does
 the same job, and has been tuned on replays of 42+ recorded games (39/43 YunkerChess benchmark games perfect with v3):
 
 - Every frame is weighed, not only still ones. A hand over the board makes the touched squares uncertain, so those
@@ -69,7 +70,7 @@ android/
     ui/       AppViewModel, Compose screens: record, games, game (export), video, about
     data/     GameStore (PGN files), Lichess (import, the only network call)
   benchmark/  developer tool: times the model per accelerator on a phone (tools/README.md); not shipped
-tools/    Python model checks and benchmarks (Phase 2); Node script that writes parity fixtures from the JS recorder
+tools/    Python model checks and benchmarks; Node script that writes parity fixtures from the JS recorder
 ```
 
 `core` mirrors the recorder's file names, so a later change upstream can be found and ported file by file. Each
@@ -89,8 +90,8 @@ CameraX ImageAnalysis (YUV_420_888, STRATEGY_KEEP_ONLY_LATEST, single background
 - **No bitmaps in the hot path.** `FrameSampler` copies the Y, U and V planes into reused arrays (reading them byte by
   byte from their `ByteBuffer`s took 66 ms a frame), then, with their row and pixel strides, computes only the 320×320
   output pixels into one array allocated once. Area-averaged
-  sampling matches the web's high-quality canvas downscale; Phase 2 checks the model's outputs against a reference
-  resize of the same frames.
+  sampling matches the web's high-quality canvas downscale; the checks in `tools/` compare the model's outputs against
+  a reference resize of the same frames.
 - **Coordinates.** All geometry (fit, crop, padding above the board) is in upright image coordinates, as the web
   app's video is. The sampler maps upright coordinates to the sensor buffer with `ImageProxy.imageInfo.rotationDegrees`.
   This matters: `AutoCrop` pads the top of the board more than the bottom, so "top" must be the picture's top.
@@ -135,7 +136,7 @@ the phone charging and still busy after a system update (load average 5). Median
 
 ## 4. Inference runtime
 
-**Decision (Phase 2): LiteRT 2's `CompiledModel` with the published FP16 model, unchanged: GPU first, CPU (XNNPACK)
+**Decision: LiteRT 2's `CompiledModel` with the published FP16 model, unchanged: GPU first, CPU (XNNPACK)
 as the fallback. No quantized model.** Measurements and method are in [`tools/README.md`](../tools/README.md); in
 short, on a Pixel 8a (Tensor G3), per frame including input and output copies:
 
@@ -235,7 +236,7 @@ querying.
 - **Parity fixtures** (`ParityTest`). `tools/recorder_fixtures.mjs` runs the published JS recorder (Node) on generated
   model outputs and writes the inputs and its results to text files in `core/src/test/resources/parity` (230 KB); the
   Kotlin port replays them and must show the same games, with the same move times, on the same frames, and crop the
-  same way. Six games cover the brief's cases: captures, castling on both sides, en passant by both sides, promotion
+  same way. Six games cover captures, castling on both sides, en passant by both sides, promotion
   with a capture and an under-promotion (from a set-up position), hands over the board, two knocked-over pieces, checks
   to mate, and two takebacks. Each move is played as a camera would see it: a hand over the squares, the piece lifted,
   then put down, with some squares read unsurely or confused with another piece, and now and then a frame missed. The
@@ -272,8 +273,8 @@ Also:
 - No Google Play services dependency (LiteRT's optional one is left out, section 4), no analytics or crash
   reporting.
 - "Lichess" is used only to name the export target; no Lichess logo.
-- `applicationId` and the Kotlin packages are `io.github.mikahatdichlieb.chesscam`, as the maintainer asked for the
-  app's own namespace, and the app is named "ChessCam for Android (unofficial)".
+- `applicationId` and the Kotlin packages are `io.github.mikahatdichlieb.chesscam`, as ChessCam's maintainer asked for
+  the app's own namespace, and the app is named "ChessCam for Android (unofficial)".
 
 ## 9. Build
 
@@ -285,12 +286,12 @@ Also:
 - Time is measured on release builds: a debug build runs the sampler about 4 times slower.
 - The build needs the network once, to fetch the model (cached afterwards), as `npm start` does for the web app.
 
-## 10. Open points
+## 10. Known limits
 
 - Test phone: a Pixel 8a (Tensor G3) only. A slower phone, and the CPU path on it, are untested.
 - There are no recordings of games with their PGN yet, so the tracker's port is checked against the JS recorder on
   generated inputs. On those the recorder shows a move a median 250 ms (90% within 500 ms) after the hand leaves the
-  board; a live game on a real board is still to show it on the phone, with the tracker's time per frame. One or two
-  recorded games, with their PGN, would allow replay tests.
-- The model's licence is moving to MIT, the maintainer says. Once the pinned model is MIT, the non-commercial notice
-  in the README, the About screen and this section can go.
+  board. Live games on a real board record well on the phone. One or two recorded games, with their PGN, would allow
+  replay tests.
+- The model's licence is moving to MIT, ChessCam's maintainer says. Once the pinned model is MIT, the non-commercial
+  notice in the README, the About screen and this section can go.
