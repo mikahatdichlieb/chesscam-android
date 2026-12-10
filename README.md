@@ -50,13 +50,11 @@ Lichess. Everything runs on the phone.
 
 ## Installation
 
-There are no prebuilt downloads yet. Build the app from source as described in [Building](#building) and install it
-on a phone connected with USB debugging:
+Download `chesscam-android-<version>.apk` from the [latest release](../../releases/latest), open it on the phone and
+allow the installation when Android asks (installing apps from outside the Play Store has to be allowed once for the
+browser or file manager you open it with). Updates install over the previous version and keep your games.
 
-```sh
-cd android
-./gradlew :app:installRelease
-```
+To build it yourself instead, see [Building](#building).
 
 ## Usage
 
