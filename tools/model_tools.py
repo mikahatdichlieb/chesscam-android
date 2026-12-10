@@ -1,6 +1,6 @@
 """Checks ChessCam's piece model for mobile use: fetches it, makes float32 and int8 variants, and compares them.
 
-The model is the one the web app uses (src/model.json): a LiteRT file with FP16 weights, 320x320 uint8 RGBA in, and
+The model is the one the web app uses (model.json): a LiteRT file with FP16 weights, 320x320 uint8 RGBA in, and
 square probabilities, attention centroids and square positions out. Nothing here is committed: the model, its
 variants and the test images go to tools/.cache, as the model's licence (PolyForm Noncommercial) and the test set's
 (CC BY-NC 4.0) don't fit the repo's.
@@ -36,7 +36,7 @@ TESTSET_REVISION = "59e6304ce36168ae37479cea2064d731b549c967"
 
 
 def model_info():
-    return json.loads((ROOT / "src" / "model.json").read_text())
+    return json.loads((ROOT / "model.json").read_text())
 
 
 def reference_path() -> Path:
@@ -67,7 +67,7 @@ def fetch(_args):
         print(f"Downloading {info['file']}")
         data = download(f"{base}/{info['file']}")
         if sha256(data) != info["sha256"]:
-            sys.exit(f"{info['file']} has SHA-256 {sha256(data)}, but src/model.json expects {info['sha256']}")
+            sys.exit(f"{info['file']} has SHA-256 {sha256(data)}, but model.json expects {info['sha256']}")
         # The weights' licence travels with them
         for name in ["LICENSE", "NOTICE"]:
             (MODELS / name).write_bytes(download(f"{base}/{name}"))

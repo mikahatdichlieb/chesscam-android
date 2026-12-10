@@ -1,0 +1,19 @@
+# Android build output and the local SDK path
+android/.gradle/
+android/.kotlin/
+android/build/
+android/*/build/
+android/local.properties
+
+# Python tools and their downloads (the model and test images aren't ours to commit)
+tools/.venv/
+tools/.cache/
+__pycache__/
+
+# Node, for the parity fixtures
+node_modules/
+
+# Editors and local tool settings
+.idea/
+.vscode/
+.claude/

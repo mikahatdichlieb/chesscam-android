@@ -15,7 +15,7 @@ tools/.venv/bin/pip install -r tools/requirements.txt
 ## Commands
 
 ```
-tools/.venv/bin/python tools/model_tools.py fetch          # model named in src/model.json (SHA-256 checked), with its
+tools/.venv/bin/python tools/model_tools.py fetch          # model named in model.json (SHA-256 checked), with its
                                                           # LICENSE and NOTICE; ChessQ Test images (checksums checked)
 tools/.venv/bin/python tools/model_tools.py inspect        # inputs, outputs, ops, which input sizes run
 tools/.venv/bin/python tools/model_tools.py variants       # float32 and int8 variants
@@ -29,10 +29,10 @@ The benchmark app (`android/benchmark`, a developer tool, not part of the app) p
 
 ```
 cd android && ./gradlew :benchmark:installDebug
-adb shell am start -n net.chesscam.android.benchmark/.BenchmarkActivity \
+adb shell am start -n io.github.mikahatdichlieb.chesscam.benchmark/.BenchmarkActivity \
   --es models chessq-chesscam-mnv4m-320-v3-fp16.tflite --es configs cpu1,cpu4,gpu,gpucache --ei runs 50 --ez check true
 adb logcat -s ChessCamBench
-adb pull /sdcard/Android/data/net.chesscam.android.benchmark/files/ results
+adb pull /sdcard/Android/data/io.github.mikahatdichlieb.chesscam.benchmark/files/ results
 ```
 
 The phone must be unlocked with the screen on: a backgrounded app is kept to the slow cores, which made the CPU 3-8

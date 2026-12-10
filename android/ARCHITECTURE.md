@@ -2,7 +2,7 @@
 
 A native Android app that records a game played on a real board through the camera and exports it as PGN.
 It reuses ChessCam's model and its move tracking, ported from TypeScript to Kotlin, so it reads games the way the
-web app does, without the browser's overhead.
+web app does. The model runs about as fast as in the browser; a native app gains direct control of the camera.
 
 Status: Phase 4 done: the port is checked frame by frame against the published JS recorder (section 7), the app has a
 debug overlay, and section 3 has the time each step takes on a phone. Section 6 says what the app does and doesn't do.
@@ -10,7 +10,8 @@ debug overlay, and section 3 has the time each step takes on a phone. Section 6 
 ## 1. What is reused from the web app
 
 The web app's recognition lives in [`@chesscam/recorder`](https://github.com/Pbatch/ChessCamRecorder) 0.4.2 (MIT).
-It runs one model, `chessq-chesscam-mnv4m-320-v3-fp16.tflite` (pinned in `src/model.json`), at most 4 times a second:
+It runs one model, `chessq-chesscam-mnv4m-320-v3-fp16.tflite` (pinned in `model.json`, the same pin as the web
+app's), at most 4 times a second:
 
 | Step | Web (`@chesscam/recorder`) | Android |
 |---|---|---|
@@ -41,7 +42,7 @@ the same job, and has been tuned on replays of 42+ recorded games (39/43 YunkerC
   queen on a tie.
 - Android additions: a castle the rules forbid is weighed like a move but never shown (`illegalCastles`), so it isn't
   recorded as its rook's legal move, and `makeBoard` stops at the first illegal move instead of playing on. The
-  [README](README.md#move-detection) lists what is rejected and the limits.
+  [README](../README.md#move-detection) lists what is rejected and the limits.
 
 A motion gate (skip inference while the picture changes a lot) is kept as an optional CPU saver only. It changes
 which frames the tracker sees, so it ships only if replays show no loss of accuracy (section 7).
@@ -251,26 +252,28 @@ querying.
 
 ## 8. Licences
 
-The goal is a pull request to [Pbatch/ChessCam](https://github.com/Pbatch/ChessCam), so every part must be
-distributable inside an AGPL-3.0 project:
+At the ChessCam maintainer's request the app lives in its own repository, under its own namespace, and is not an
+official ChessCam app. It is based on [ChessCam](https://github.com/Pbatch/ChessCam) (AGPL-3.0), so every part must
+be distributable inside an AGPL-3.0 project:
 
 | Part | Licence | How it is handled |
 |---|---|---|
 | Android app code (new) | AGPL-3.0-only | Same as the repo (`LICENSE.md`), which the build copies into the app for the About screen |
 | Code ported from `@chesscam/recorder` | MIT, © 2026 ChessCam | MIT is compatible with AGPL-3.0. Each ported file names its source; the MIT notice is in `app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt`, shown on the About screen |
-| Model weights `chessq-chesscam-*.tflite` | PolyForm Noncommercial 1.0.0, © 2026 Joël Seytre | **Not committed.** A Gradle task downloads the file named in `src/model.json` (same pinned commit and SHA-256 as the web build) with its `LICENSE` and `NOTICE`, into build-generated assets. The APK ships all three, the About screen shows the licence and its "Required Notice" lines, and the README states that the model limits the app to non-commercial use. The model is a separate work loaded at runtime, as on the website |
+| Model weights `chessq-chesscam-*.tflite` | PolyForm Noncommercial 1.0.0, © 2026 Joël Seytre | **Not committed.** A Gradle task downloads the file named in `model.json` (same pinned commit and SHA-256 as the web build) with its `LICENSE` and `NOTICE`, into build-generated assets. The APK ships all three, the About screen shows the licence and its "Required Notice" lines, and the README states that the model limits the app to non-commercial use. The model is a separate work loaded at runtime, as on the website |
 | LiteRT, CameraX, Jetpack Compose, AndroidX | Apache-2.0 | Compatible with AGPL-3.0 (via GPLv3); listed with their notices in the licences screen |
-| cburnett piece images (only if a board diagram is shown) | GPLv2+ | Compatible; attributed as in `src/vendor/cburnettPieces.ts` |
+| cburnett piece images (only if a board diagram is shown) | GPLv2+ | Compatible; attributed as in ChessCam's `src/vendor/cburnettPieces.ts` |
 | Test footage (YunkerChess test split, ChessFlow) | CC BY-NC 4.0 | Downloaded by `tools/` for local checks only; never committed or shipped |
 
 Also:
 
-- About screen and `android/README.md` credit Peter Batchelor (Pbatch) and the ChessCam contributors, and the model's
+- About screen and the README credit Peter Batchelor (Pbatch) and the ChessCam contributors, and the model's
   authors; About links to the source code, as AGPL-3.0 asks of anyone conveying the app.
 - No Google Play services dependency (LiteRT's optional one is left out, section 4), no analytics or crash
   reporting.
 - "Lichess" is used only to name the export target; no Lichess logo.
-- `applicationId` is a placeholder until the maintainer picks one (the web app's TWA uses `com.camerachess.www.twa`).
+- `applicationId` and the Kotlin packages are `io.github.mikahatdichlieb.chesscam`, as the maintainer asked for the
+  app's own namespace, and the app is named "ChessCam for Android (unofficial)".
 
 ## 9. Build
 
@@ -281,8 +284,6 @@ Also:
   native methods that LiteRT's JNI looks up) and `app/proguard-rules.pro`.
 - Time is measured on release builds: a debug build runs the sampler about 4 times slower.
 - The build needs the network once, to fetch the model (cached afterwards), as `npm start` does for the web app.
-- `android/` and `tools/` don't touch the web app's build: `tsconfig.json`, Vitest and `npm run lint` only look at
-  `src/`. Biome's config itself includes everything, so the Node script in `tools/` follows the repo's Biome rules.
 
 ## 10. Open points
 
@@ -291,5 +292,5 @@ Also:
   generated inputs. On those the recorder shows a move a median 250 ms (90% within 500 ms) after the hand leaves the
   board; a live game on a real board is still to show it on the phone, with the tracker's time per frame. One or two
   recorded games, with their PGN, would allow replay tests.
-- Upstream's `CONTRIBUTING.md` asks for an issue before a pull request; opening one early lets the maintainer weigh
-  in on `android/` living in this repo versus a repo of its own.
+- The model's licence is moving to MIT, the maintainer says. Once the pinned model is MIT, the non-commercial notice
+  in the README, the About screen and this section can go.

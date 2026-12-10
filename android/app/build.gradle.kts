@@ -7,13 +7,13 @@ plugins {
 }
 
 android {
-    namespace = "net.chesscam.android"
+    namespace = "io.github.mikahatdichlieb.chesscam"
     // The AndroidX libraries ask for 37; the app still targets 36
     compileSdk = 37
 
     defaultConfig {
         // A placeholder until the maintainer picks one
-        applicationId = "net.chesscam.android"
+        applicationId = "io.github.mikahatdichlieb.chesscam"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -45,7 +45,7 @@ android {
     androidResources.noCompress += "tflite"
 }
 
-// Fetches the model named in src/model.json (the same pinned commit and SHA-256 as the web build) with its LICENSE and
+// Fetches the model named in model.json (the same pinned commit and SHA-256 as the web build) with its LICENSE and
 // NOTICE, into generated assets: the model's licence (PolyForm Noncommercial) keeps it out of the repository
 abstract class FetchModel : DefaultTask() {
     @get:InputFile
@@ -66,12 +66,12 @@ abstract class FetchModel : DefaultTask() {
         }
         val sha256 = MessageDigest.getInstance("SHA-256").digest(dir.resolve(file).readBytes())
             .joinToString("") { "%02x".format(it) }
-        check(sha256 == info.getValue("sha256")) { "$file has SHA-256 $sha256, not ${info["sha256"]} as src/model.json says" }
+        check(sha256 == info.getValue("sha256")) { "$file has SHA-256 $sha256, not ${info["sha256"]} as model.json says" }
     }
 }
 
 val fetchModel = tasks.register<FetchModel>("fetchModel") {
-    modelJson = rootProject.file("../src/model.json")
+    modelJson = rootProject.file("../model.json")
     outputDir = layout.buildDirectory.dir("generated/model")
 }
 

@@ -1,8 +1,8 @@
 Third-party software in ChessCam for Android
 ============================================
 
-ChessCam for Android is licensed under the GNU Affero General Public License 3.0 (AGPL-3.0-only), like the rest of
-ChessCam; its text is in AGPL-3.0.txt. It includes or uses the following, under their own licences.
+ChessCam for Android, an unofficial app based on ChessCam, is licensed under the GNU Affero General Public License 3.0
+(AGPL-3.0-only), like ChessCam; its text is in AGPL-3.0.txt. It includes or uses the following, under their own licences.
 
 @chesscam/recorder (https://github.com/Pbatch/ChessCamRecorder)
 ----------------------------------------------------------------

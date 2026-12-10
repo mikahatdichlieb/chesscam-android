@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ChessCam</string>
+    <string name="app_name">ChessCam for Android (unofficial)</string>
 
     <string name="nav_record">Record</string>
     <string name="nav_games">Games</string>
@@ -48,7 +48,7 @@
     <string name="video_open">Open the game</string>
 
     <string name="about_app">ChessCam records games played on a real board through the camera and exports them as PGN. Everything is read on this phone; the only thing sent anywhere is a game you export to Lichess.</string>
-    <string name="about_credits">ChessCam was created by Peter Batchelor (Pbatch) with the ChessCam contributors. This Android app is part of ChessCam, free software under the GNU Affero General Public License 3.0, and its source code is at:</string>
+    <string name="about_credits">This is an unofficial app, not made by the ChessCam project. It is based on ChessCam (github.com/Pbatch/ChessCam), created by Peter Batchelor (Pbatch) with the ChessCam contributors, and like it is free software under the GNU Affero General Public License 3.0. Its source code is at:</string>
     <string name="about_model">Pieces are read by the ChessQueries model trained for ChessCam (weights © 2026 Joël Seytre), under the PolyForm Noncommercial License 1.0.0, so this app may only be used for non-commercial purposes. Its licence and notice, with the full credits, follow.</string>
     <string name="about_stats">For developers: show how long reading each frame takes, over the camera</string>
     <string name="stats_waiting">Timings show once frames are read</string>

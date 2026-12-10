@@ -9,11 +9,11 @@ plugins {
 val cache = rootProject.file("../tools/.cache")
 
 android {
-    namespace = "net.chesscam.android.benchmark"
+    namespace = "io.github.mikahatdichlieb.chesscam.benchmark"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "net.chesscam.android.benchmark"
+        applicationId = "io.github.mikahatdichlieb.chesscam.benchmark"
         // A developer tool, so it can use the thermal status (API 29); the app itself keeps minSdk 26
         minSdk = 29
         targetSdk = 36

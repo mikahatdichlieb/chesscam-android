@@ -1,0 +1,10 @@
+{
+  "name": "chesscam-android-tools",
+  "description": "Writes the Android port's parity fixtures with the published JS recorder (tools/recorder_fixtures.mjs)",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "devDependencies": {
+    "@chesscam/recorder": "0.4.2"
+  }
+}
