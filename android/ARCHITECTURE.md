@@ -96,7 +96,7 @@ CameraX ImageAnalysis (YUV_420_888, STRATEGY_KEEP_ONLY_LATEST, single background
   app's video is. The sampler maps upright coordinates to the sensor buffer with `ImageProxy.imageInfo.rotationDegrees`.
   This matters: `AutoCrop` pads the top of the board more than the bottom, so "top" must be the picture's top.
 - **Outside the frame** the crop is filled with black, as in training.
-- **Video files** ("Analyze video") use the same sampler: `MediaCodec` decodes into an `ImageReader` (YUV_420_888),
+- **Video files** (the Video screen) use the same sampler: `MediaCodec` decodes into an `ImageReader` (YUV_420_888),
   every frame at least 250 ms of video time after the last one analysed is read, and the tracker's clock is the
   presentation timestamp, as the web app's upload mode does. It runs as fast as the device allows, not in real time.
 - **Clock.** The tracker runs on a clock that stops while recording is paused (as the recorder's `playClock`), so a
@@ -187,10 +187,10 @@ The Pixel 8a is at the fast end of mid-range; section 3 has the app's own number
 ### Screens
 
 - **Record.** Camera preview with the fitted board drawn over it (corners labelled a8/h8/h1/a1), the move list
-  (provisional move marked), and buttons: Start/Pause, Undo move, Recalibrate board, Finish & export.
+  (provisional move marked), and buttons: Start/Pause, Undo move, Find board, Finish.
   - Undo removes the last move from the game; the tracker restarts from the shorter game, as with the web app's
     takeback, so the move must also be taken back on the board.
-  - Recalibrate forgets the crop and looks for the board in the whole frame again.
+  - Find board forgets the crop and looks for the board in the whole frame again.
   - Promotion: when a promotion is played, a non-blocking chooser shows the detected piece (queen by default);
     choosing another replaces the move.
   - The screen stays on while recording.
@@ -201,7 +201,7 @@ The Pixel 8a is at the fast end of mid-range; section 3 has the app's own number
     undone.
 - **Games.** Past games, newest first; open one to export it again, or continue an unfinished one (e.g. after the
   app was killed during a phone call).
-- **Analyze video.** Pick a video, see progress and the moves as they are found, then export.
+- **Video.** Pick a video, see progress and the moves as they are found, then export.
 - **Debug overlay.** Over the camera on the Record screen, switched on in About (another screen would close the
   camera and pause recording): frames read a second, reads per frame, histories kept, each step's median and slowest
   time over the last 10 s (sample, model, fit, tracker, whole frame), GPU or CPU and its threads, thermal status, heap
@@ -227,8 +227,6 @@ querying.
 - Share sheet: the PGN as text and as a `.pgn` file through a `FileProvider`.
 - Save to a file: the Storage Access Framework's "create document", so no storage permission is needed.
 - Open in Lichess: `POST https://lichess.org/api/import` (no login), then open the returned URL in the browser.
-- Optional personal API token (entered in settings, kept in app-private storage, never sent anywhere but
-  lichess.org): import into one of the user's studies, as the web app does.
 - These are the app's only network requests, each started by a tap. `INTERNET` is the only network permission.
 
 ## 7. Testing and measurement
