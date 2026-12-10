@@ -261,6 +261,7 @@ be distributable inside an AGPL-3.0 project:
 | Code ported from `@chesscam/recorder` | MIT, © 2026 ChessCam | MIT is compatible with AGPL-3.0. Each ported file names its source; the MIT notice is in `app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt`, shown on the About screen |
 | Model weights `chessq-chesscam-*.tflite` | PolyForm Noncommercial 1.0.0, © 2026 Joël Seytre | **Not committed.** A Gradle task downloads the file named in `model.json` (same pinned commit and SHA-256 as the web build) with its `LICENSE` and `NOTICE`, into build-generated assets. The APK ships all three, the About screen shows the licence and its "Required Notice" lines, and the README states that the model limits the app to non-commercial use. The model is a separate work loaded at runtime, as on the website |
 | LiteRT, CameraX, Jetpack Compose, AndroidX | Apache-2.0 | Compatible with AGPL-3.0 (via GPLv3); listed with their notices in the licences screen |
+| Libraries built into LiteRT's native code (XNNPACK, cpuinfo, pthreadpool, FP16, Eigen, Ooura's FFT and others) | BSD, MIT, MPL-2.0, Apache-2.0 | LiteRT's own `THIRD_PARTY_NOTICE.txt` ships in the app as `licenses/LITERT_THIRD_PARTY_NOTICE.txt`, named on the About screen |
 | cburnett piece images (only if a board diagram is shown) | GPLv2+ | Compatible; attributed as in ChessCam's `src/vendor/cburnettPieces.ts` |
 | Test footage (YunkerChess test split, ChessFlow) | CC BY-NC 4.0 | Downloaded by `tools/` for local checks only; never committed or shipped |
 

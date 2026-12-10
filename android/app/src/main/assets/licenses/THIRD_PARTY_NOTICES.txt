@@ -39,7 +39,11 @@ License 1.0.0. Its licence and notice are shown in full on the About screen.
 Apache License 2.0
 ------------------
 The following are used under the Apache License 2.0, whose text follows:
-- LiteRT (https://github.com/google-ai-edge/LiteRT), © Google LLC
+- LiteRT (https://github.com/google-ai-edge/LiteRT), © Google LLC. Its native libraries have other libraries built
+  in, under their own licences (Apache 2.0, BSD, MIT, MPL 2.0 and others), including XNNPACK, cpuinfo, pthreadpool,
+  FP16, FXdiv, Eigen, Ooura's FFT, ruy, KleidiAI, Abseil and FlatBuffers. Their notices, as LiteRT 2.4.1 ships them,
+  are in the app as licenses/LITERT_THIRD_PARTY_NOTICE.txt, and in the source code at
+  android/app/src/main/assets/licenses/LITERT_THIRD_PARTY_NOTICE.txt.
 - Android Jetpack: CameraX, Jetpack Compose, Activity, Lifecycle, Core and their dependencies
   (https://developer.android.com/jetpack), © The Android Open Source Project
 - Kotlin standard library and kotlinx.coroutines (https://kotlinlang.org), © JetBrains s.r.o. and Kotlin contributors

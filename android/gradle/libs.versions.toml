@@ -2,6 +2,8 @@
 agp = "9.4.1"
 # LiteRT 2.4 is built with Kotlin 2.4, newer than the version AGP brings
 kotlin = "2.4.21"
+# shortcut: app/src/main/assets/licenses/LITERT_THIRD_PARTY_NOTICE.txt is copied from this version's AAR; replace it
+# with the new AAR's THIRD_PARTY_NOTICE.txt when updating LiteRT
 litert = "2.4.1"
 # Compose 1.13 (BOM 2026.11.01 on) needs compileSdk 37.1; 1.12 builds with the 37.0 SDK
 compose-bom = "2026.09.00"
